@@ -169,3 +169,184 @@ a {
     width: 100%;
   }
 }
+
+/* Home Page */
+.home-container {
+  text-align: center;
+  padding: 40px 20px;
+  max-width: 800px;
+  margin: 0 auto;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
+
+.glitch-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 4rem;
+  color: #0f0;
+  text-shadow: 0 0 10px #0f0, 0 0 20px #0f0;
+  position: relative;
+  animation: glow 2s infinite alternate;
+}
+
+.glitch-title::before {
+  content: attr(data-text);
+  position: absolute;
+  left: 2px;
+  text-shadow: -2px 0 #f0f;
+  top: 0;
+  clip: rect(44px, 450px, 76px, 0);
+  animation: glitch 5s infinite linear alternate-reverse;
+}
+
+.glitch-title::after {
+  content: attr(data-text);
+  position: absolute;
+  left: -2px;
+  text-shadow: 2px 0 #0ff;
+  top: 0;
+  clip: rect(20px, 450px, 50px, 0);
+  animation: glitch 7s infinite linear alternate;
+}
+
+@keyframes glow {
+  0% {
+    text-shadow: 0 0 10px #0f0, 0 0 20px #0f0;
+  }
+
+  100% {
+    text-shadow: 0 0 20px #0f0, 0 0 40px #0f0, 0 0 60px #0f8;
+  }
+}
+
+@keyframes glitch {
+  0% {
+    clip: rect(26px, 450px, 86px, 0);
+  }
+
+  20% {
+    clip: rect(10px, 450px, 60px, 0);
+  }
+
+  40% {
+    clip: rect(40px, 450px, 90px, 0);
+  }
+
+  60% {
+    clip: rect(5px, 450px, 70px, 0);
+  }
+
+  80% {
+    clip: rect(30px, 450px, 80px, 0);
+  }
+
+  100% {
+    clip: rect(20px, 450px, 75px, 0);
+  }
+}
+
+.tagline {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 1.3rem;
+  color: #0f8;
+}
+
+.mission-brief {
+  background: #111;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px dashed #0a0;
+  max-width: 500px;
+  font-size: 1.1rem;
+}
+
+.actions {
+  margin-top: 20px;
+}
+
+.btn.large {
+  padding: 16px 32px;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+}
+
+.home-footer {
+  margin-top: 40px;
+  font-size: 0.9rem;
+  color: #0a0;
+}
+
+.exit-container {
+  text-align: center;
+  padding: 40px;
+  max-width: 600px;
+  margin: 40px auto;
+}
+
+.exit-container h1 {
+  color: #f00;
+  text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+  margin-bottom: 20px;
+}
+
+.exit-actions {
+  margin-top: 30px;
+}
+
+.app-header {
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #0a0;
+  margin-bottom: 20px;
+  background: #111;
+}
+
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.5rem;
+  color: #0f0;
+  text-decoration: none;
+  text-shadow: 0 0 5px #0f0;
+}
+
+.logout {
+  background: #300;
+  color: #f00;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+}
+
+.club-name {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #a15cff;
+  /* cyber-neon purple */
+  margin-top: 0.5rem;
+  text-shadow: 0 0 6px rgba(161, 92, 255, 0.6);
+  /* subtle glow */
+}
+
+.social-links {
+  margin: 20px 0;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+.social-links a {
+  color: #00ff99;
+  /* neon green */
+  transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+  color: #ffffff;
+  text-shadow: 0 0 12px #00ff99;
+  transform: scale(1.1);
+}

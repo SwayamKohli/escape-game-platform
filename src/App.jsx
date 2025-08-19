@@ -1,23 +1,48 @@
 import { useState, useEffect } from 'react'
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom'
+import Home from './pages/Home'
 import Login from './pages/Login'
 import Game from './pages/Game'
+import Exit from './pages/Exit'
 
 function App() {
-  const [teamId, setTeamId] = useState(null) // null = not logged in, string = logged in
-  const [loading, setLoading] = useState(true)
+  const [teamId, setTeamId] = useState(null)
 
-  // Check on load if team is already logged in (via localStorage)
   useEffect(() => {
     const savedTeam = localStorage.getItem('teamId')
     if (savedTeam) setTeamId(savedTeam)
-    setLoading(false)
   }, [])
 
-  if (loading) {
-    return <div className="app">Loading...</div>
+  const handleLogout = () => {
+    localStorage.removeItem('teamId')
+    setTeamId(null)
   }
 
-  return <div className="app">{teamId ? <Game teamId={teamId} /> : <Login setTeamId={setTeamId} />}</div>
+  return (
+    <Router>
+      <div className="app">
+        {/* Header */}
+        <header className="app-header">
+          <Link to="/" className="logo">ALGOHEIST</Link>
+          {teamId && (
+            <button onClick={handleLogout} className="btn logout">
+              Logout
+            </button>
+          )}
+        </header>
+
+        {/* Pages */}
+        <main>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/login" element={<Login setTeamId={setTeamId} />} />
+            <Route path="/game" element={teamId ? <Game teamId={teamId} /> : <Login setTeamId={setTeamId} />} />
+            <Route path="/exit" element={<Exit />} />
+          </Routes>
+        </main>
+      </div>
+    </Router>
+  )
 }
 
 export default App

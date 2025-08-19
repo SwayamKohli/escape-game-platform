@@ -49,7 +49,8 @@ export default function Login({ setTeamId }) {
 
         // Save team ID locally and go to game
         localStorage.setItem('teamId', id)
-        setTeamId(id)
+        localStorage.setItem('teamId', id)
+        window.location.href = '/game'
         setLoading(false)
     }
 
