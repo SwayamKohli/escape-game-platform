@@ -6,24 +6,44 @@ export default function Game({ teamId }) {
     const [currentLevel, setCurrentLevel] = useState(0)
     const [code, setCode] = useState('')
     const [message, setMessage] = useState('')
+    const [timeLeft, setTimeLeft] = useState(30 * 60) // 30 min = 1800 sec
     const [loading, setLoading] = useState(true)
 
-    // Load team's progress on mount
     useEffect(() => {
         const loadProgress = async () => {
             const { data, error } = await supabase
                 .from('progress')
-                .select('current_level')
+                .select('current_level, start_time')
                 .eq('team_id', teamId)
                 .single()
 
             if (error) {
                 console.error('Failed to load progress:', error)
-            } else {
-                setCurrentLevel(data.current_level)
+                setMessage('Error loading game. Please try again.')
+                setLoading(false)
+                return
             }
+
+            setCurrentLevel(data.current_level)
+
+            // Initialize timer based on start_time
+            const startTime = new Date(data.start_time).getTime()
+            const tick = () => {
+                const now = new Date().getTime()
+                const elapsedSec = Math.floor((now - startTime) / 1000)
+                const remaining = 30 * 60 - elapsedSec // 30 minutes total
+                setTimeLeft(remaining > 0 ? remaining : 0)
+            }
+
+            // Run once immediately, then every second
+            tick()
+            const timerId = setInterval(tick, 1000)
+
+            // Cleanup interval on unmount
             setLoading(false)
+            return () => clearInterval(timerId)
         }
+
         loadProgress()
     }, [teamId])
 
@@ -37,24 +57,35 @@ export default function Game({ teamId }) {
         }
 
         if (code.trim() === puzzle.unlockCode) {
-            // Correct! Move to next level
             const newLevel = currentLevel + 1
             setCurrentLevel(newLevel)
             setCode('')
             setMessage('✅ Correct! Loading next puzzle...')
 
-            // Update Supabase
+            // Update Supabase progress
             await supabase
                 .from('progress')
                 .update({ current_level: newLevel })
                 .eq('team_id', teamId)
+
+            // Optional: Refetch timer logic will continue normally
         } else {
             setMessage('❌ Wrong code. Try again.')
         }
     }
 
     if (loading) {
-        return <div className="game-container">Loading your game...</div>
+        return <div className="game-container">🎮 Loading your mission...</div>
+    }
+
+    // Game over if time's up
+    if (timeLeft <= 0) {
+        return (
+            <div className="game-container">
+                <h2>⏰ Time's Up!</h2>
+                <p>The AI has locked you out. Better luck next time!</p>
+            </div>
+        )
     }
 
     const puzzle = getPuzzle(currentLevel + 1)
@@ -62,8 +93,9 @@ export default function Game({ teamId }) {
     if (!puzzle) {
         return (
             <div className="game-container">
-                <h2>🎉 Congratulations!</h2>
-                <p>You've escaped the AI!</p>
+                <h2>🎉 Congratulations, Team {teamId}!</h2>
+                <p>You've escaped the AI and cracked all the puzzles!</p>
+                <p>Total time: {Math.floor((30 * 60 - timeLeft) / 60)}:{String((30 * 60 - timeLeft) % 60).padStart(2, '0')}</p>
             </div>
         )
     }
@@ -75,8 +107,10 @@ export default function Game({ teamId }) {
                 <span className="team-badge">Team: {teamId}</span>
             </div>
 
-            {/* Countdown Timer Placeholder */}
-            <div className="timer">⏳ Time: 30:00</div>
+            {/* Dynamic Countdown Timer */}
+            <div className="timer">
+                ⏳ Time Left: {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}
+            </div>
 
             {/* Puzzle Content */}
             <div className="puzzle-content">
@@ -85,7 +119,7 @@ export default function Game({ teamId }) {
                 <div dangerouslySetInnerHTML={{ __html: puzzle.content }} />
             </div>
 
-            {/* Code Input */}
+            {/* Code Input Form */}
             <form onSubmit={handleSubmit} className="code-form">
                 <input
                     type="text"
@@ -93,13 +127,18 @@ export default function Game({ teamId }) {
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
                     className="input"
+                    disabled={timeLeft <= 0}
                 />
-                <button type="submit" className="btn success">
+                <button type="submit" className="btn success" disabled={timeLeft <= 0}>
                     Unlock
                 </button>
             </form>
 
-            {message && <div className={`message ${message.includes('Wrong') ? 'error' : 'success'}`}>{message}</div>}
+            {message && (
+                <div className={`message ${message.includes('Wrong') ? 'error' : message.includes('Correct') ? 'success' : ''}`}>
+                    {message}
+                </div>
+            )}
         </div>
     )
 }

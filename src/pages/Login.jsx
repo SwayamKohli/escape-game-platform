@@ -40,7 +40,11 @@ export default function Login({ setTeamId }) {
 
         if (!progress) {
             // New team: initialize progress
-            await supabase.from('progress').insert({ team_id: id, current_level: 0 })
+            await supabase.from('progress').insert({
+                team_id: id,
+                current_level: 0,
+                start_time: new Date().toISOString()
+            })
         }
 
         // Save team ID locally and go to game
