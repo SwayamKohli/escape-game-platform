@@ -193,6 +193,14 @@ a {
   animation: glow 2s infinite alternate;
 }
 
+/* Adjust size on smaller screens */
+@media (max-width: 600px) {
+  .glitch-title {
+    font-size: 2.5rem;
+    /* smaller for mobile */
+  }
+}
+
 .glitch-title::before {
   content: attr(data-text);
   position: absolute;
