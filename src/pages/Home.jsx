@@ -4,7 +4,7 @@ import { FaLinkedin, FaInstagram, FaWhatsapp } from 'react-icons/fa'
 export default function Home() {
     return (
         <div className="home-container">
-            <div className="glitch-title" data-text="ALGOHEIST">ALGOHEIST</div>
+            <div className="glitch-title" data-text="ALGOHEIST"></div>
             <h2 className="tagline">A Cyber Puzzle Heist</h2>
             <h3 className="club-name">Organized by Amity Competitive Programming Club (ACPC)</h3>
 
