@@ -6,8 +6,6 @@ export default function Roadmap({ teamId }) {
     const [currentLevel, setCurrentLevel] = useState(0)
     const navigate = useNavigate()
 
-    const totalStages = 6
-
     useEffect(() => {
         const loadProgress = async () => {
             const { data } = await supabase
@@ -20,33 +18,34 @@ export default function Roadmap({ teamId }) {
         loadProgress()
     }, [teamId])
 
-    // Define positions along a smooth curve
     const positions = [
-        { x: 150, y: 200, label: 'The Logical Labyrinth' },
-        { x: 300, y: 280, label: 'Binary Whisper' },
-        { x: 450, y: 200, label: 'Vision Glitch' },
-        { x: 600, y: 280, label: 'AI Decoder' },
-        { x: 750, y: 200, label: 'Final Heist' },
-        { x: 900, y: 150, label: 'Vault' }
+        { y: 100, x: 50, label: 'The Logical Labyrinth' },
+        { y: 200, x: -50, label: 'Binary Whisper' },
+        { y: 300, x: 70, label: 'Vision Glitch' },
+        { y: 400, x: -70, label: 'AI Decoder' },
+        { y: 500, x: 60, label: 'Final Heist' },
+        { y: 600, x: 0, label: 'Vault' }
     ]
 
-    const handleStageClick = (stage) => {
-        if (stage <= currentLevel + 1) {
-            navigate(`/puzzle/${stage}`)
-        }
+    const handleStageClick = (stage, isUnlocked) => {
+        if (isUnlocked) navigate(`/puzzle/${stage}`)
     }
 
     return (
-        <div className="roadmap">
+        <div className="roadmap-vertical">
             <h2>🗺️ MISSION MAP</h2>
             <p>Current Level: {currentLevel}</p>
 
-            {/* Curved Glowing Path */}
-            <svg className="roadmap-path" width="100%" height="400" style={{ position: 'relative', zIndex: 0 }}>
+            <svg
+                className="roadmap-svg"
+                viewBox="0 0 300 700"
+                preserveAspectRatio="xMidYMid meet"
+            >
+                {/* Glowing snake-like path */}
                 <defs>
-                    <linearGradient id="road-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#0f0" stopOpacity="0.6" />
-                        <stop offset="100%" stopColor="#0ff" stopOpacity="0.6" />
+                    <linearGradient id="path-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stopColor="#0f0" stopOpacity="0.8" />
+                        <stop offset="100%" stopColor="#0ff" stopOpacity="0.8" />
                     </linearGradient>
                     <filter id="glow">
                         <feGaussianBlur stdDeviation="4" result="blur" />
@@ -56,45 +55,45 @@ export default function Roadmap({ teamId }) {
                         </feMerge>
                     </filter>
                 </defs>
+
                 <path
-                    d="M 150 200 
-                       C 250 100, 400 300, 550 200 
-                       C 700 100, 850 250, 1000 150"
+                    d="M 150 50 
+                       C 220 120, 80 180, 150 250
+                       C 220 320, 80 380, 150 450
+                       C 220 520, 80 580, 150 650"
                     fill="none"
-                    stroke="url(#road-gradient)"
+                    stroke="url(#path-gradient)"
                     strokeWidth="6"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     filter="url(#glow)"
                 />
+
+                {/* Nodes along path */}
+                {positions.map((pos, index) => {
+                    const stage = index + 1
+                    const isUnlocked = stage <= currentLevel + 1
+                    const isCompleted = stage <= currentLevel
+                    const isCurrent = stage === currentLevel + 1
+
+                    return (
+                        <g
+                            key={stage}
+                            transform={`translate(${150 + pos.x}, ${pos.y})`}
+                            onClick={() => handleStageClick(stage, isUnlocked)}
+                            style={{ cursor: isUnlocked ? 'pointer' : 'not-allowed', opacity: isUnlocked ? 1 : 0.3 }}
+                        >
+                            <circle r="25" className={`node-circle ${isCompleted ? 'completed' : isCurrent ? 'current' : ''}`} />
+                            <text y="5" textAnchor="middle" className="node-text">
+                                {isCompleted ? '✅' : stage}
+                            </text>
+                            <text y="45" textAnchor="middle" className="node-label">
+                                {pos.label}
+                            </text>
+                        </g>
+                    )
+                })}
             </svg>
-
-            {/* Stages as glowing nodes */}
-            {positions.map((pos, index) => {
-                const stage = index + 1
-                const isUnlocked = stage <= currentLevel + 1
-                const isCompleted = stage <= currentLevel
-                const isCurrent = stage === currentLevel + 1
-
-                return (
-                    <div
-                        key={stage}
-                        className={`stage-node ${isCompleted ? 'completed' : isCurrent ? 'current' : ''}`}
-                        style={{
-                            left: pos.x,
-                            top: pos.y,
-                            cursor: isUnlocked ? 'pointer' : 'not-allowed',
-                            opacity: isUnlocked ? 1 : 0.3,
-                        }}
-                        onClick={() => handleStageClick(stage)}
-                    >
-                        <div className="node-circle">
-                            {isCompleted ? '✅' : stage}
-                        </div>
-                        <div className="node-label">{pos.label}</div>
-                    </div>
-                )
-            })}
         </div>
     )
 }
