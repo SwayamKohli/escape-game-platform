@@ -9,102 +9,106 @@ export default function PuzzleView({ teamId }) {
     const [code, setCode] = useState('')
     const [message, setMessage] = useState('')
     const [currentLevel, setCurrentLevel] = useState(0)
+    const [puzzleOrder, setPuzzleOrder] = useState([])
     const [score, setScore] = useState(0)
     const [hintsUsed, setHintsUsed] = useState(0)
     const [hintUsed, setHintUsed] = useState(false)
+    const [showHintModal, setShowHintModal] = useState(false)
+    const [loading, setLoading] = useState(true)
     const navigate = useNavigate()
 
-    const puzzle = getPuzzle(puzzleId)
 
-    // Load current progress
     useEffect(() => {
         const loadProgress = async () => {
-            const { data, error } = await supabase
+            const { data } = await supabase
                 .from('progress')
-                .select('current_level, score, hints_used')
+                .select('current_level, puzzle_order, score, hints_used')
                 .eq('team_id', teamId)
                 .single()
 
-            if (error) {
-                console.error('Failed to load progress:', error)
-            } else {
+            if (data) {
                 setCurrentLevel(data.current_level)
+                setPuzzleOrder(data.puzzle_order || [])
                 setScore(data.score || 0)
                 setHintsUsed(data.hints_used || 0)
             }
+
+            const used = localStorage.getItem(`hint-${teamId}-${puzzleId}`) === 'true'
+            setHintUsed(used)
+            setLoading(false)
         }
         loadProgress()
-
-        // Check if hint was already used for this puzzle
-        const used = localStorage.getItem(`hint-${teamId}-${puzzleId}`) === 'true'
-        setHintUsed(used)
     }, [teamId, puzzleId])
+
+    // Find this puzzle's index in shuffled order
+    const puzzleIndex = puzzleOrder.indexOf(puzzleId)
+    const puzzle = getPuzzle(puzzleId)
+
+    // If puzzle not found or not yet unlocked
+    if (loading || !puzzle || puzzleIndex === -1 || puzzleIndex > currentLevel) {
+        return (
+            <div className="puzzle-view">
+                <h2>🔒 Stage Locked</h2>
+                <p>This puzzle is not available yet.</p>
+                <button onClick={() => navigate('/game')} className="btn">Back to Map</button>
+            </div>
+        )
+    }
 
     const handleSubmit = async (e) => {
         e.preventDefault()
         setMessage('')
 
-        if (!puzzle) return
-
         const correct = code.trim() === puzzle.unlockCode
 
         if (correct) {
-            const newLevel = currentLevel + 1
-            const pointsEarned = 100
+            if (puzzleIndex === currentLevel) {
+                const newLevel = currentLevel + 1
+                const pointsEarned = 100
 
-            // Update progress: level up + add score
-            await supabase
-                .from('progress')
-                .update({
-                    current_level: newLevel,
-                    score: score + pointsEarned
-                })
-                .eq('team_id', teamId)
+                await supabase
+                    .from('progress')
+                    .update({
+                        current_level: newLevel,
+                        score: score + pointsEarned
+                    })
+                    .eq('team_id', teamId)
 
-            setMessage(`✅ Correct! +100 points! Unlocking next stage...`)
-            setTimeout(() => {
-                navigate('/game') // back to roadmap
-            }, 1500)
+                setMessage(`✅ Correct! +100 points!`)
+                setTimeout(() => {
+                    navigate('/game')
+                }, 1500)
+            } else {
+                setMessage('✅ Already solved!')
+                setTimeout(() => {
+                    navigate('/game')
+                }, 1500)
+            }
         } else {
             setMessage('❌ Wrong code. Try again.')
         }
     }
 
-    const handleHint = async () => {
-        if (window.confirm(`Use a hint? ${puzzle.hintCost} points will be deducted.`)) {
-            // Update hints_used and reduce score
-            await supabase
-                .from('progress')
-                .update({
-                    hints_used: hintsUsed + 1,
-                    score: Math.max(0, score - puzzle.hintCost) // prevent negative
-                })
-                .eq('team_id', teamId)
+    const confirmHint = async () => {
+        await supabase
+            .from('progress')
+            .update({
+                hints_used: hintsUsed + 1,
+                score: Math.max(0, score - puzzle.hintCost)
+            })
+            .eq('team_id', teamId)
 
-            // Mark hint as used locally
-            localStorage.setItem(`hint-${teamId}-${puzzleId}`, 'true')
-            setHintUsed(true)
-            setHintsUsed(hintsUsed + 1)
-            setScore(Math.max(0, score - puzzle.hintCost))
-            setMessage(`💡 Hint unlocked! -${puzzle.hintCost} points`)
-        }
-    }
-
-    if (!puzzle) {
-        return (
-            <div className="puzzle-view">
-                <h2>⚠️ Stage Not Found</h2>
-                <button onClick={() => navigate('/game')} className="btn">
-                    Back to Map
-                </button>
-            </div>
-        )
+        localStorage.setItem(`hint-${teamId}-${puzzleId}`, 'true')
+        setHintUsed(true)
+        setHintsUsed(hintsUsed + 1)
+        setScore(Math.max(0, score - puzzle.hintCost))
+        setMessage(`💡 Hint unlocked! -${puzzle.hintCost} points`)
+        setShowHintModal(false)
     }
 
     return (
         <div className="puzzle-view">
-            <h2>Stage {puzzleId}</h2>
-            <h3>{puzzle.title}</h3>
+            <h2>{puzzle.title}</h2>
             <p><em>{puzzle.description}</em></p>
             <p>🔍 Find the object: <strong>{puzzle.location}</strong></p>
             <div dangerouslySetInnerHTML={{ __html: puzzle.content }} />
@@ -120,10 +124,9 @@ export default function PuzzleView({ teamId }) {
                 <button type="submit" className="btn success">Submit</button>
             </form>
 
-            {/* Hint Button */}
             {!hintUsed && (
                 <button
-                    onClick={handleHint}
+                    onClick={() => setShowHintModal(true)}
                     className="btn"
                     style={{
                         background: '#330',
@@ -138,7 +141,6 @@ export default function PuzzleView({ teamId }) {
                 </button>
             )}
 
-            {/* Show Hint */}
             {hintUsed && (
                 <div className="hint-box" style={{
                     background: '#1a1a00',
@@ -161,6 +163,31 @@ export default function PuzzleView({ teamId }) {
             <button onClick={() => navigate('/game')} className="btn">
                 ← Back to Map
             </button>
+
+            {showHintModal && (
+                <div className="modal-overlay">
+                    <div className="modal">
+                        <h3>💡 Use a Hint?</h3>
+                        <p>This will cost <strong>{puzzle.hintCost} points</strong>.</p>
+                        <p>You will not be able to undo this.</p>
+                        <div className="modal-actions">
+                            <button
+                                onClick={() => setShowHintModal(false)}
+                                className="btn"
+                                style={{ background: '#333' }}
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                onClick={confirmHint}
+                                className="btn success"
+                            >
+                                Yes, Deduct
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     )
 }
