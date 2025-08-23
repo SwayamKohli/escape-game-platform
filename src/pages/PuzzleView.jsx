@@ -4,18 +4,32 @@ import { supabase } from '../lib/supabase'
 import { getPuzzle } from '../puzzles/data'
 
 export default function PuzzleView({ teamId }) {
-    const { id } = useParams() // stage number
-    const stage = parseInt(id)
+    const { id } = useParams()
+    const puzzleId = parseInt(id)
     const [code, setCode] = useState('')
     const [message, setMessage] = useState('')
+    const [currentLevel, setCurrentLevel] = useState(0)
     const navigate = useNavigate()
 
-    const puzzle = getPuzzle(stage)
+    const puzzle = getPuzzle(puzzleId)
 
+    // Load current level from Supabase
     useEffect(() => {
-        // Auto-scroll to top
-        window.scrollTo(0, 0)
-    }, [stage])
+        const loadProgress = async () => {
+            const { data, error } = await supabase
+                .from('progress')
+                .select('current_level')
+                .eq('team_id', teamId)
+                .single()
+
+            if (error) {
+                console.error('Failed to load progress:', error)
+            } else {
+                setCurrentLevel(data.current_level)
+            }
+        }
+        loadProgress()
+    }, [teamId])
 
     const handleSubmit = async (e) => {
         e.preventDefault()
@@ -26,10 +40,12 @@ export default function PuzzleView({ teamId }) {
         const correct = code.trim() === puzzle.unlockCode
 
         if (correct) {
-            // Update progress
+            const newLevel = currentLevel + 1
+
+            // Update Supabase: increment current_level
             await supabase
                 .from('progress')
-                .update({ current_level: stage })
+                .update({ current_level: newLevel })
                 .eq('team_id', teamId)
 
             setMessage('✅ Correct! Unlocking next stage...')
@@ -54,9 +70,10 @@ export default function PuzzleView({ teamId }) {
 
     return (
         <div className="puzzle-view">
-            <h2>Stage {stage}</h2>
+            <h2>Stage {puzzleId}</h2>
             <h3>{puzzle.title}</h3>
             <p><em>{puzzle.description}</em></p>
+            <p>🔍 Find the object: <strong>{puzzle.location}</strong></p>
             <div dangerouslySetInnerHTML={{ __html: puzzle.content }} />
 
             <form onSubmit={handleSubmit} style={{ margin: '20px 0' }}>
