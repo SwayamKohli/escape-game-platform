@@ -6,6 +6,7 @@ import Game from './pages/Game'
 import Exit from './pages/Exit'
 import Roadmap from './pages/Roadmap'
 import PuzzleView from './pages/PuzzleView'
+import Admin from './pages/Admin'
 
 function App() {
   const [teamId, setTeamId] = useState(null)
@@ -41,6 +42,7 @@ function App() {
             <Route path="/game" element={teamId ? <Roadmap teamId={teamId} /> : <Login setTeamId={setTeamId} />} />
             <Route path="/puzzle/:id" element={teamId ? <PuzzleView teamId={teamId} /> : <Login setTeamId={setTeamId} />} />
             <Route path="/exit" element={<Exit />} />
+            <Route path="/admin" element={<Admin />} />
           </Routes>
         </main>
       </div>

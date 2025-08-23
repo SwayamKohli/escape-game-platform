@@ -1,5 +1,3 @@
-// src/puzzles/data.js
-
 const puzzles = [
   null, // 1-indexed
   {
@@ -8,6 +6,8 @@ const puzzles = [
     description: "An AI has trapped you in a maze of logic. Decode the path to escape.",
     location: "Podium",
     unlockCode: "42",
+    hint: "Think about multiplication: 6 × 7 = ?",
+    hintCost: 20,
     content: `
       <p>You encounter a glowing terminal. It displays:</p>
       <pre>
@@ -25,6 +25,8 @@ const puzzles = [
     description: "A quantum AI speaks in 1s and 0s. Can you hear it?",
     location: "Projector",
     unlockCode: "72",
+    hint: "The first letter is 'H'. What's its ASCII value?",
+    hintCost: 20,
     content: `
       <p>The screen flickers with binary:</p>
       <p><code>01001000 01100101 01101100 01101100 01101111</code></p>
@@ -37,6 +39,8 @@ const puzzles = [
     description: "An AI mislabels the world. Find the error.",
     location: "Bookshelf",
     unlockCode: "CAT",
+    hint: "Look for the label that doesn’t match the object.",
+    hintCost: 20,
     content: `
       <p>An image shows bounding boxes:</p>
       <ul>

@@ -72,7 +72,10 @@ export default function Login({ setTeamId }) {
                 team_id: id,
                 current_level: 0,
                 start_time: new Date().toISOString(),
-                puzzle_order: shuffledOrder
+                puzzle_order: shuffledOrder,
+                score: 0,
+                hints_used: 0,
+                total_points: 0
             })
         }
 
