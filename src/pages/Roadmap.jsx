@@ -7,17 +7,29 @@ export default function Roadmap({ teamId }) {
     const [puzzleOrder, setPuzzleOrder] = useState([])
     const [score, setScore] = useState(0)
     const [hintsUsed, setHintsUsed] = useState(0)
-    const [timeLeft, setTimeLeft] = useState(30 * 60) // 30 min
+    const [timeLeft, setTimeLeft] = useState(30 * 60)
+    const [eventStartTime, setEventStartTime] = useState(null)
     const [loading, setLoading] = useState(true)
     const navigate = useNavigate()
 
-    const totalPuzzles = 3 // Update to 5-6 when final puzzles ready
+    const totalPuzzles = 3
 
     useEffect(() => {
         const loadProgress = async () => {
+            // Load event start time
+            const { data: config } = await supabase
+                .from('config')
+                .select('value')
+                .eq('key', 'event_start_time')
+                .single()
+
+            const eventStart = new Date(config.value).getTime()
+            setEventStartTime(eventStart)
+
+            // Load team progress
             const { data } = await supabase
                 .from('progress')
-                .select('current_level, puzzle_order, score, hints_used, start_time')
+                .select('current_level, puzzle_order, score, hints_used')
                 .eq('team_id', teamId)
                 .single()
 
@@ -26,26 +38,27 @@ export default function Roadmap({ teamId }) {
                 setPuzzleOrder(data.puzzle_order || [])
                 setScore(data.score || 0)
                 setHintsUsed(data.hints_used || 0)
-
-                // Start timer
-                const startTime = new Date(data.start_time).getTime()
-                const tick = () => {
-                    const now = new Date().getTime()
-                    const elapsed = Math.floor((now - startTime) / 1000)
-                    const remaining = 30 * 60 - elapsed
-                    setTimeLeft(remaining > 0 ? remaining : 0)
-                }
-                tick()
-                const timer = setInterval(tick, 1000)
-                return () => clearInterval(timer)
             }
+
+            // Start timer based on event start time
+            const tick = () => {
+                const now = Date.now()
+                const elapsed = Math.floor((now - eventStart) / 1000)
+                const remaining = 30 * 60 - elapsed
+                setTimeLeft(remaining > 0 ? remaining : 0)
+            }
+            tick()
+            const timer = setInterval(tick, 1000)
             setLoading(false)
+            return () => clearInterval(timer)
         }
+
         loadProgress()
     }, [teamId])
 
-    // Check if all puzzles are completed
     const isGameComplete = currentLevel >= totalPuzzles
+
+    if (loading) return <div className="roadmap-vertical">Loading...</div>
 
     if (timeLeft <= 0) {
         return (
@@ -112,7 +125,6 @@ export default function Roadmap({ teamId }) {
                     </filter>
                 </defs>
 
-
                 <path
                     d="M 150 50 
              C 220 120, 80 180, 150 250
@@ -127,7 +139,6 @@ export default function Roadmap({ teamId }) {
                     style={{ pointerEvents: 'none' }}
                 />
 
-                {/* Nodes */}
                 {positions.map((pos, index) => {
                     if (index >= puzzleOrder.length) return null
                     const isUnlocked = index <= currentLevel

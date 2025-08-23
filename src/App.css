@@ -11,17 +11,63 @@
   will-change: filter;
   transition: filter 300ms;
 }
+
 .logo:hover {
   filter: drop-shadow(0 0 2em #646cffaa);
 }
+
 .logo.react:hover {
   filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+/* Start Screen */
+.start-screen {
+  text-align: center;
+  padding: 40px 20px;
+  max-width: 800px;
+  margin: 0 auto;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  color: #0f0;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.start-screen h1 {
+  font-size: 4rem;
+  text-shadow: 0 0 10px #0f0;
+  animation: glow 2s infinite alternate;
+}
+
+.start-screen .tagline {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 1.3rem;
+  color: #0f8;
+}
+
+.start-screen .clock {
+  font-size: 3rem;
+  font-family: 'Orbitron', sans-serif;
+  margin: 20px 0;
+}
+
+.start-screen .btn {
+  padding: 16px 32px;
+  font-size: 1.2rem;
+}
+
+.start-screen .error {
+  color: #f00;
 }
 
 @keyframes logo-spin {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }

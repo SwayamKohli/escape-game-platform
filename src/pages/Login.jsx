@@ -64,9 +64,9 @@ export default function Login({ setTeamId }) {
             .single()
 
         if (!progress) {
-            const totalPuzzles = 3 // Update to 5-6 when final puzzles are ready
+            const totalPuzzles = 3
             const order = Array.from({ length: totalPuzzles }, (_, i) => i + 1)
-            const shuffledOrder = seededShuffle([...order], id) // Shuffle using teamId
+            const shuffledOrder = seededShuffle([...order], id)
 
             await supabase.from('progress').insert({
                 team_id: id,
@@ -80,7 +80,7 @@ export default function Login({ setTeamId }) {
         }
 
         localStorage.setItem('teamId', id)
-        window.location.href = '/game'
+        window.location.href = '/start' // ← Go to start screen
     }
 
     return (
