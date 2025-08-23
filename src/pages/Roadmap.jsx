@@ -1,23 +1,43 @@
+// src/pages/Roadmap.jsx
+
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
-import { getPuzzle } from '../puzzles/data'
 
 export default function Roadmap({ teamId }) {
     const [currentLevel, setCurrentLevel] = useState(0)
     const [puzzleOrder, setPuzzleOrder] = useState([])
+    const [score, setScore] = useState(0)
+    const [hintsUsed, setHintsUsed] = useState(0)
+    const [timeLeft, setTimeLeft] = useState(30 * 60) // 30 min
     const navigate = useNavigate()
 
     useEffect(() => {
         const loadProgress = async () => {
             const { data } = await supabase
                 .from('progress')
-                .select('current_level, puzzle_order')
+                .select('current_level, puzzle_order, score, hints_used, start_time')
                 .eq('team_id', teamId)
                 .single()
 
-            setCurrentLevel(data.current_level)
-            setPuzzleOrder(data.puzzle_order)
+            if (data) {
+                setCurrentLevel(data.current_level)
+                setPuzzleOrder(data.puzzle_order || [])
+                setScore(data.score || 0)
+                setHintsUsed(data.hints_used || 0)
+
+                // Start timer based on start_time
+                const startTime = new Date(data.start_time).getTime()
+                const tick = () => {
+                    const now = new Date().getTime()
+                    const elapsed = Math.floor((now - startTime) / 1000)
+                    const remaining = 30 * 60 - elapsed
+                    setTimeLeft(remaining > 0 ? remaining : 0)
+                }
+                tick()
+                const timer = setInterval(tick, 1000)
+                return () => clearInterval(timer)
+            }
         }
         loadProgress()
     }, [teamId])
@@ -38,10 +58,27 @@ export default function Roadmap({ teamId }) {
         }
     }
 
+    if (timeLeft <= 0) {
+        return (
+            <div className="roadmap-vertical">
+                <h2>⏰ Time's Up!</h2>
+                <p>The AI has locked you out. Final score: {score}</p>
+                <button onClick={() => navigate('/exit')} className="btn logout">Logout</button>
+            </div>
+        )
+    }
+
     return (
         <div className="roadmap-vertical">
-            <h2>🗺️ MISSION MAP</h2>
-            <p>Current Level: {currentLevel}</p>
+            <div className="map-header">
+                <h2>🗺️ MISSION MAP</h2>
+                <div className="player-stats">
+                    <span className="stat">🎯 Level: {currentLevel}</span>
+                    <span className="stat">💰 Score: {score}</span>
+                    <span className="stat">💡 Hints: {hintsUsed}</span>
+                    <div className="timer">⏳ {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}</div>
+                </div>
+            </div>
 
             <svg className="roadmap-svg" viewBox="0 0 300 700" preserveAspectRatio="xMidYMid meet">
                 <defs>
@@ -77,7 +114,9 @@ export default function Roadmap({ teamId }) {
                     const isCompleted = index < currentLevel
                     const isCurrent = index === currentLevel
                     const puzzleId = puzzleOrder[index]
-                    const puzzle = getPuzzle(puzzleId)
+                    const puzzle = puzzleId ? {
+                        title: `Puzzle ${puzzleId}`
+                    } : null
 
                     return (
                         <g
@@ -94,7 +133,7 @@ export default function Roadmap({ teamId }) {
                                 {isCompleted ? '✅' : index + 1}
                             </text>
                             <text y="45" textAnchor="middle" className="node-label">
-                                {puzzle?.title || 'Stage'}
+                                Stage {index + 1}
                             </text>
                         </g>
                     )

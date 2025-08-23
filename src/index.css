@@ -461,6 +461,45 @@ a {
   background: #111;
 }
 
+/* Roadmap Header */
+.map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.map-header h2 {
+  color: #0f0;
+  font-family: 'Orbitron', sans-serif;
+  margin: 0;
+}
+
+.player-stats {
+  display: flex;
+  gap: 15px;
+  font-size: 0.9rem;
+  color: #0f8;
+  white-space: nowrap;
+}
+
+.stat {
+  background: #111;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #0a0;
+}
+
+.timer {
+  font-family: 'Orbitron', sans-serif;
+  color: #0f8;
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-shadow: 0 0 5px #0f8;
+}
+
 /* Pulse animation */
 @keyframes pulse {
   0% {
