@@ -99,15 +99,13 @@ export default function Roadmap({ teamId }) {
     }
 
     return (
-        <div className="roadmap-vertical">
-            <div className="map-header">
-                <h2>🗺️ MISSION MAP</h2>
-                <div className="player-stats">
-                    <span className="stat">🎯 Level: {currentLevel}</span>
-                    <span className="stat">💰 Score: {score}</span>
-                    <span className="stat">💡 Hints: {hintsUsed}</span>
-                    <div className="timer">⏳ {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}</div>
-                </div>
+        <div className="map-header">
+            <h2>🗺️ MISSION MAP</h2>
+            <div className="player-stats">
+                <span className="stat">🎯 {currentLevel}</span>
+                <span className="stat">💰 {score}</span>
+                <span className="stat">💡 {hintsUsed}</span>
+                <div className="timer">⏳ {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}</div>
             </div>
 
             <svg className="roadmap-svg" viewBox="0 0 300 700" preserveAspectRatio="xMidYMid meet">

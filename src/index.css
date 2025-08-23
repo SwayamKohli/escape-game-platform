@@ -478,27 +478,41 @@ a {
   margin: 0;
 }
 
+/* Responsive Player Stats */
 .player-stats {
   display: flex;
-  gap: 15px;
-  font-size: 0.9rem;
+  gap: 10px;
+  font-size: 0.8rem;
   color: #0f8;
   white-space: nowrap;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
-.stat {
+.player-stats .stat {
   background: #111;
-  padding: 6px 10px;
+  padding: 4px 8px;
   border-radius: 6px;
   border: 1px solid #0a0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Roboto Mono', monospace;
+  min-width: 70px;
+  text-align: center;
 }
 
-.timer {
+.player-stats .timer {
   font-family: 'Orbitron', sans-serif;
   color: #0f8;
-  font-size: 1.1rem;
   font-weight: bold;
   text-shadow: 0 0 5px #0f8;
+  background: #111;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #0a0;
+  min-width: 70px;
+  text-align: center;
 }
 
 /* Modal */
@@ -558,6 +572,51 @@ a {
 .victory-screen p {
   margin: 10px 0;
   font-size: 1.1rem;
+}
+
+/* Mobile: Stack stats vertically */
+@media (max-width: 480px) {
+  .player-stats {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .player-stats .stat,
+  .player-stats .timer {
+    width: 100%;
+    justify-content: center;
+    font-size: 0.9rem;
+    padding: 6px;
+  }
+
+  .map-header {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .map-header h2 {
+    margin: 0;
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 360px) {
+
+  .player-stats .stat,
+  .player-stats .timer {
+    font-size: 0.8rem;
+    padding: 4px;
+  }
+
+  .node-text {
+    font-size: 12px;
+  }
+
+  .node-label {
+    font-size: 10px;
+  }
 }
 
 /* Pulse animation */
