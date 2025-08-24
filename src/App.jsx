@@ -27,11 +27,6 @@ function App() {
         {/* Header */}
         <header className="app-header">
           <Link to="/" className="logo">ALGOHEIST</Link>
-          {teamId && (
-            <button onClick={handleLogout} className="btn logout">
-              Logout
-            </button>
-          )}
         </header>
 
         {/* Pages */}
