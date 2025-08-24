@@ -17,7 +17,6 @@ export default function PuzzleView({ teamId }) {
     const [loading, setLoading] = useState(true)
     const navigate = useNavigate()
 
-
     useEffect(() => {
         const loadProgress = async () => {
             const { data } = await supabase
@@ -110,7 +109,15 @@ export default function PuzzleView({ teamId }) {
         <div className="puzzle-view">
             <h2>{puzzle.title}</h2>
             <p><em>{puzzle.description}</em></p>
-            <p>🔍 Find the object: <strong>{puzzle.location}</strong></p>
+
+            {/* Show location only for riddles */}
+            {puzzle.type === 'riddle' && (
+                <>
+                    <p>🔍 Find the object: <strong>{puzzle.location}</strong></p>
+                    <p>Scan the QR code there to get the unlock code.</p>
+                </>
+            )}
+
             <div dangerouslySetInnerHTML={{ __html: puzzle.content }} />
 
             <form onSubmit={handleSubmit} style={{ margin: '20px 0' }}>
@@ -124,6 +131,7 @@ export default function PuzzleView({ teamId }) {
                 <button type="submit" className="btn success">Submit</button>
             </form>
 
+            {/* Hint Button */}
             {!hintUsed && (
                 <button
                     onClick={() => setShowHintModal(true)}
@@ -141,6 +149,7 @@ export default function PuzzleView({ teamId }) {
                 </button>
             )}
 
+            {/* Show Hint */}
             {hintUsed && (
                 <div className="hint-box" style={{
                     background: '#1a1a00',
@@ -164,6 +173,7 @@ export default function PuzzleView({ teamId }) {
                 ← Back to Map
             </button>
 
+            {/* Modal */}
             {showHintModal && (
                 <div className="modal-overlay">
                     <div className="modal">

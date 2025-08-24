@@ -4,6 +4,7 @@ const puzzles = [
     id: 1,
     title: "The Logical Labyrinth",
     description: "An AI has trapped you in a maze of logic. Decode the path to escape.",
+    type: "riddle",           // ← New: riddle first
     location: "Podium",
     unlockCode: "42",
     hint: "Think about multiplication: 6 × 7 = ?",
@@ -23,7 +24,7 @@ const puzzles = [
     id: 2,
     title: "Binary Whisper",
     description: "A quantum AI speaks in 1s and 0s. Can you hear it?",
-    location: "Projector",
+    type: "puzzle",           // ← New: algorithmic puzzle
     unlockCode: "72",
     hint: "The first letter is 'H'. What's its ASCII value?",
     hintCost: 20,
@@ -37,6 +38,7 @@ const puzzles = [
     id: 3,
     title: "Vision Glitch",
     description: "An AI mislabels the world. Find the error.",
+    type: "riddle",           // ← New: riddle again
     location: "Bookshelf",
     unlockCode: "CAT",
     hint: "Look for the label that doesn’t match the object.",
