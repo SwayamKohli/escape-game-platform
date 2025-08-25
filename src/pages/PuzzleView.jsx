@@ -1,3 +1,5 @@
+// src/pages/PuzzleView.jsx
+
 import { useState, useEffect } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
@@ -108,13 +110,20 @@ export default function PuzzleView({ teamId }) {
     return (
         <div className="puzzle-view">
             <h2>{puzzle.title}</h2>
-            <p><em>{puzzle.description}</em></p>
 
-            {/* Show location only for riddles */}
+            {/* For Riddles: Show type , but not description & location */}
             {puzzle.type === 'riddle' && (
                 <>
-                    <p>🔍 Find the object: <strong>{puzzle.location}</strong></p>
+                    <p><strong>Type:</strong> 🔍 Physical Hunt</p>
                     <p>Scan the QR code there to get the unlock code.</p>
+                </>
+            )}
+
+            {/* For Puzzles: Show description and type */}
+            {puzzle.type === 'puzzle' && (
+                <>
+                    <p><em>{puzzle.description}</em></p>
+                    <p><strong>Type:</strong> 🧠 Logic Puzzle</p>
                 </>
             )}
 

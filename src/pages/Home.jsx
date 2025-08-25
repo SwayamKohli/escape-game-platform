@@ -1,3 +1,5 @@
+// src/pages/Home.jsx
+
 import { Link } from 'react-router-dom'
 import { FaLinkedin, FaInstagram, FaWhatsapp } from 'react-icons/fa'
 
@@ -10,11 +12,11 @@ export default function Home() {
 
             <div className="mission-brief">
                 <p>
-                    🔐 An AI has locked away the ultimate algorithm.
-                    <br />
-                    🕵️‍♂️ Only the sharpest minds can crack the code.
-                    <br />
-                    ⏳ 30 minutes. 6 levels. 1 escape.
+                    🔐 An AI has locked away the ultimate algorithm.<br />
+                    🕵️‍♂️ Only the sharpest minds can crack the code.<br />
+                    ⏳ <strong>45 minutes. 10 levels. 1 escape.</strong><br />
+                    🎯 5 physical hunts + 5 logic puzzles<br />
+                    🔄 Each team gets a unique puzzle sequence
                 </p>
             </div>
 

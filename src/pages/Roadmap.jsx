@@ -7,12 +7,12 @@ export default function Roadmap({ teamId }) {
     const [puzzleOrder, setPuzzleOrder] = useState([])
     const [score, setScore] = useState(0)
     const [hintsUsed, setHintsUsed] = useState(0)
-    const [timeLeft, setTimeLeft] = useState(30 * 60)
+    const [timeLeft, setTimeLeft] = useState(45 * 60) // 45 minutes
     const [eventStartTime, setEventStartTime] = useState(null)
     const [loading, setLoading] = useState(true)
     const navigate = useNavigate()
 
-    const totalPuzzles = 3
+    const totalPuzzles = 10 // 5 riddles + 5 puzzles
 
     useEffect(() => {
         const loadProgress = async () => {
@@ -44,7 +44,7 @@ export default function Roadmap({ teamId }) {
             const tick = () => {
                 const now = Date.now()
                 const elapsed = Math.floor((now - eventStart) / 1000)
-                const remaining = 30 * 60 - elapsed
+                const remaining = 45 * 60 - elapsed
                 setTimeLeft(remaining > 0 ? remaining : 0)
             }
             tick()
@@ -82,14 +82,11 @@ export default function Roadmap({ teamId }) {
         )
     }
 
-    const positions = [
-        { y: 100, x: 50 },
-        { y: 200, x: -50 },
-        { y: 300, x: 70 },
-        { y: 400, x: -70 },
-        { y: 500, x: 60 },
-        { y: 600, x: 0 }
-    ]
+    // Generate positions for up to 10 stages
+    const positions = Array.from({ length: 10 }, (_, i) => ({
+        y: 100 + i * 60,
+        x: i % 2 === 0 ? 50 : -50
+    }))
 
     const handleStageClick = (stageIndex) => {
         if (stageIndex <= currentLevel && puzzleOrder[stageIndex]) {
@@ -99,16 +96,18 @@ export default function Roadmap({ teamId }) {
     }
 
     return (
-        <div className="map-header">
-            <h2>🗺️ MISSION MAP</h2>
-            <div className="player-stats">
-                <span className="stat">🎯 {currentLevel}</span>
-                <span className="stat">💰 {score}</span>
-                <span className="stat">💡 {hintsUsed}</span>
-                <div className="timer">⏳ {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}</div>
+        <div className="roadmap-vertical">
+            <div className="map-header">
+                <h2>🗺️ MISSION MAP</h2>
+                <div className="player-stats">
+                    <span className="stat">🎯 {currentLevel}</span>
+                    <span className="stat">💰 {score}</span>
+                    <span className="stat">💡 {hintsUsed}</span>
+                    <div className="timer">⏳ {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}</div>
+                </div>
             </div>
 
-            <svg className="roadmap-svg" viewBox="0 0 300 700" preserveAspectRatio="xMidYMid meet">
+            <svg className="roadmap-svg" viewBox="0 0 300 800" preserveAspectRatio="xMidYMid meet">
                 <defs>
                     <linearGradient id="path-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
                         <stop offset="0%" stopColor="#0f0" stopOpacity="0.8" />
@@ -123,11 +122,12 @@ export default function Roadmap({ teamId }) {
                     </filter>
                 </defs>
 
+                {/* Dynamic path for 10 nodes */}
                 <path
-                    d="M 150 50 
-             C 220 120, 80 180, 150 250
-             C 220 320, 80 380, 150 450
-             C 220 520, 80 580, 150 650"
+                    d={`M 150 50 ${positions.slice(0, 9).map((_, i) => {
+                        const next = positions[i + 1]
+                        return `C ${220 + (i % 2 === 0 ? 20 : -20)} ${120 + i * 60}, ${80 + (i % 2 === 0 ? -20 : 20)} ${180 + i * 60}, 150 ${250 + i * 60}`
+                    }).join(' ')}`}
                     fill="none"
                     stroke="url(#path-gradient)"
                     strokeWidth="6"
