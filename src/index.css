@@ -176,12 +176,17 @@ a {
   padding: 40px 20px;
   max-width: 800px;
   margin: 0 auto;
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 30px;
+  position: relative;
+  overflow-y: auto;
+  /* Prevent overflow on small screens */
+  padding-bottom: 80px;
+  /* Space for footer */
 }
 
 .glitch-title {
@@ -191,13 +196,24 @@ a {
   text-shadow: 0 0 10px #0f0, 0 0 20px #0f0;
   position: relative;
   animation: glow 2s infinite alternate;
+  margin: 0;
+  line-height: 1.2;
 }
 
 /* Adjust size on smaller screens */
 @media (max-width: 600px) {
   .glitch-title {
-    font-size: 2.5rem;
-    /* smaller for mobile */
+    font-size: 2.2rem;
+    text-shadow: 0 0 8px #0f0, 0 0 16px #0f0;
+  }
+
+  .tagline {
+    font-size: 1.1rem;
+  }
+
+  .mission-brief {
+    font-size: 1rem;
+    padding: 16px;
   }
 }
 
@@ -306,6 +322,8 @@ a {
 }
 
 .app-header {
+  position: relative;
+  z-index: 100;
   padding: 15px 20px;
   display: flex;
   justify-content: space-between;

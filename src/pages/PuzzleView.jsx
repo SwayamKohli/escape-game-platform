@@ -1,5 +1,3 @@
-// src/pages/PuzzleView.jsx
-
 import { useState, useEffect } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
@@ -16,6 +14,7 @@ export default function PuzzleView({ teamId }) {
     const [hintsUsed, setHintsUsed] = useState(0)
     const [hintUsed, setHintUsed] = useState(false)
     const [showHintModal, setShowHintModal] = useState(false)
+    const [showLogoutModal, setShowLogoutModal] = useState(false)
     const [loading, setLoading] = useState(true)
     const navigate = useNavigate()
 
@@ -107,6 +106,10 @@ export default function PuzzleView({ teamId }) {
         setShowHintModal(false)
     }
 
+    const handleLogout = () => {
+        setShowLogoutModal(true)
+    }
+
     return (
         <div className="puzzle-view">
             <h2>{puzzle.title}</h2>
@@ -178,9 +181,29 @@ export default function PuzzleView({ teamId }) {
                 </div>
             )}
 
-            <button onClick={() => navigate('/game')} className="btn">
-                ← Back to Map
-            </button>
+            {/* Logout and Back Buttons */}
+            <div style={{
+                display: 'flex',
+                gap: '10px',
+                marginTop: '20px',
+                justifyContent: 'center'
+            }}>
+                <button onClick={() => navigate('/game')} className="btn">
+                    ← Back to Map
+                </button>
+                <button
+                    onClick={handleLogout}
+                    className="btn"
+                    style={{
+                        background: '#300',
+                        color: '#f00',
+                        padding: '8px 16px',
+                        fontWeight: 'bold'
+                    }}
+                >
+                    Logout
+                </button>
+            </div>
 
             {/* Modal */}
             {showHintModal && (
@@ -202,6 +225,35 @@ export default function PuzzleView({ teamId }) {
                                 className="btn success"
                             >
                                 Yes, Deduct
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Logout Modal */}
+            {showLogoutModal && (
+                <div className="modal-overlay">
+                    <div className="modal">
+                        <h3>⚠️ Logout?</h3>
+                        <p>Your progress is saved.</p>
+                        <p>Are you sure you want to exit?</p>
+                        <div className="modal-actions">
+                            <button
+                                onClick={() => setShowLogoutModal(false)}
+                                className="btn"
+                                style={{ background: '#333' }}
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                onClick={() => {
+                                    localStorage.removeItem('teamId')
+                                    window.location.href = '/exit'
+                                }}
+                                className="btn logout"
+                            >
+                                Yes, Logout
                             </button>
                         </div>
                     </div>

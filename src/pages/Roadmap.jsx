@@ -10,6 +10,7 @@ export default function Roadmap({ teamId }) {
     const [timeLeft, setTimeLeft] = useState(45 * 60) // 45 minutes
     const [eventStartTime, setEventStartTime] = useState(null)
     const [loading, setLoading] = useState(true)
+    const [showLogoutModal, setShowLogoutModal] = useState(false)
     const navigate = useNavigate()
 
     const totalPuzzles = 10 // 5 riddles + 5 puzzles
@@ -95,6 +96,10 @@ export default function Roadmap({ teamId }) {
         }
     }
 
+    const handleLogout = () => {
+        setShowLogoutModal(true)
+    }
+
     return (
         <div className="roadmap-vertical">
             <div className="map-header">
@@ -168,6 +173,56 @@ export default function Roadmap({ teamId }) {
                     )
                 })}
             </svg>
+
+            {/* Logout Button */}
+            <div style={{
+                display: 'flex',
+                gap: '10px',
+                marginTop: '20px',
+                justifyContent: 'center'
+            }}>
+                <button
+                    onClick={handleLogout}
+                    className="btn"
+                    style={{
+                        background: '#300',
+                        color: '#f00',
+                        padding: '8px 16px',
+                        fontWeight: 'bold'
+                    }}
+                >
+                    Logout
+                </button>
+            </div>
+
+            {/* Logout Modal */}
+            {showLogoutModal && (
+                <div className="modal-overlay">
+                    <div className="modal">
+                        <h3>⚠️ Logout?</h3>
+                        <p>Your progress is saved.</p>
+                        <p>Are you sure you want to exit?</p>
+                        <div className="modal-actions">
+                            <button
+                                onClick={() => setShowLogoutModal(false)}
+                                className="btn"
+                                style={{ background: '#333' }}
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                onClick={() => {
+                                    localStorage.removeItem('teamId')
+                                    window.location.href = '/exit'
+                                }}
+                                className="btn logout"
+                            >
+                                Yes, Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     )
 }

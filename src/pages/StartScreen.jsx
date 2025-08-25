@@ -6,6 +6,7 @@ export default function StartScreen({ teamId }) {
     const [eventStartTime, setEventStartTime] = useState(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
+    const [showLogoutModal, setShowLogoutModal] = useState(false)
     const navigate = useNavigate()
 
     useEffect(() => {
@@ -36,6 +37,10 @@ export default function StartScreen({ teamId }) {
     const now = Date.now()
     const hasStarted = now >= eventStartTime
 
+    const handleLogout = () => {
+        setShowLogoutModal(true)
+    }
+
     return (
         <div className="start-screen">
             <h1>🔐 ALGOHEIST</h1>
@@ -65,6 +70,55 @@ export default function StartScreen({ teamId }) {
                         </span>
                     </div>
                     <p>Stay ready.</p>
+                </div>
+            )}
+
+            {/* Logout Button */}
+            <div style={{
+                display: 'flex',
+                gap: '10px',
+                marginTop: '30px',
+                justifyContent: 'center'
+            }}>
+                <button
+                    onClick={handleLogout}
+                    className="btn"
+                    style={{
+                        background: '#300',
+                        color: '#f00',
+                        padding: '8px 16px',
+                        fontWeight: 'bold'
+                    }}
+                >
+                    Logout
+                </button>
+            </div>
+
+            {/* Logout Modal */}
+            {showLogoutModal && (
+                <div className="modal-overlay">
+                    <div className="modal">
+                        <h3>⚠️ Logout?</h3>
+                        <p>Are you sure you want to exit?</p>
+                        <div className="modal-actions">
+                            <button
+                                onClick={() => setShowLogoutModal(false)}
+                                className="btn"
+                                style={{ background: '#333' }}
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                onClick={() => {
+                                    localStorage.removeItem('teamId')
+                                    window.location.href = '/exit'
+                                }}
+                                className="btn logout"
+                            >
+                                Yes, Logout
+                            </button>
+                        </div>
+                    </div>
                 </div>
             )}
         </div>
