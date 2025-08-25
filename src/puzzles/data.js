@@ -117,18 +117,19 @@ const puzzles = [
   },
 
   {
-    id: 25,
-    title: "Polynomial Power",
-    type: "puzzle",
-    description: "Add two polynomials represented as linked lists.",
-    unlockCode: "5x2+3x+8",
-    hint: "Add coefficients of like terms: x² with x², x with x, constant with constant",
+    id: 11,
+    title: "The Leafy Guardians",
+    type: "riddle",
+    description: "The plants guard colors; arrange them by height to reveal the code.",
+    location: "Plant IT Dept",
+    unlockCode: "G30M3T",
+    hint: "Arrange pots by height: 3rd, 1st, 4th, 2nd",
     hintCost: 40,
-    content: "<p>Two polynomials are stored as linked lists:</p><ul><li>P1: 3x² + 2x + 5</li><li>P2: 2x² + x + 3</li></ul><p>Add them term by term. Enter the result as your unlock code.</p>"
+    content: "<p>The plants guard colors; arrange them by height to reveal the code.</p>"
   },
 
   {
-    id: 26,
+    id: 12,
     title: "Array Access",
     type: "puzzle",
     description: "Compute memory address of array element.",
@@ -196,15 +197,16 @@ const puzzles = [
     content: "<p>I’m old yet strong with a wooden face,<br>numbers and letters mark my place.<br>When minds file in, I swing once more —<br>seek the code where I kiss the floor.</p>"
   },
 
+
   {
     id: 18,
-    title: "Code of Numbers",
+    title: "Stack & Queue - Trace Carefully",
     type: "puzzle",
-    description: "Convert arithmetic results into letters (A1Z26).",
-    unlockCode: "WOOD",
-    hint: "Map results: 23→W, 15→O, 15→O, 4→D",
-    hintCost: 50,
-    content: "<p>Solve these to form a word:</p><ul><li>69 - 46 = ?</li><li>3 × 5 = ?</li><li>30 ÷ 2 = ?</li><li>√16 = ?</li></ul><p>Map results with A=1, B=2, ..., Z=26. Enter the 4-letter word as your code.</p>"
+    description: "Simulate a stack with a queue and find the true top element.",
+    unlockCode: "58",
+    hint: "Final stack: [31, 79, 58] → top = 58",
+    hintCost: 20,
+    content: "<p>Step 1: Stack and Queue are initially empty.</p><p>Step 2: Perform the following operations in order:</p><ul><li>Push 31 (stack)</li><li>Push 53 (stack)</li><li>Push 29 (stack)</li><li>Pop (stack)</li><li>Enqueue 76 (queue)</li><li>Push 79 (stack)</li><li>Pop (stack)</li><li>Push 58 (stack)</li><li>Enqueue 45 (queue)</li></ul><p>Step 3: What is the value at the top of the stack now? Enter that number as the unlock code.</p>"
   },
 
   {
