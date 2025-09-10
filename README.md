@@ -1,4 +1,4 @@
-# 🔐 AlgoHeist: The Escape Room Challenge
+# AlgoHeist: The Escape Room Challenge
 
 > A real-time, mobile-first puzzle platform with physical-digital hybrid gameplay, built for competitive events.
 
@@ -11,7 +11,7 @@ The platform was successfully deployed at a college-wide competitive event, supp
 
 -----
 
-## 🚀 Key Features
+## Key Features
 
   * **Secure Team Login:** Teams authenticate securely using a unique Team ID and password.
   * **Dynamic Puzzle Flow:** Each team receives a unique, randomized sequence of **5 riddles** and **5 logic puzzles** to ensure fair play.
@@ -24,7 +24,7 @@ The platform was successfully deployed at a college-wide competitive event, supp
 
 -----
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer | Technology |
 | :--- | :--- |
@@ -36,7 +36,7 @@ The platform was successfully deployed at a college-wide competitive event, supp
 
 -----
 
-## 🧩 Game Mechanics
+## Game Mechanics
 
 The game blends physical exploration with technical problem-solving:
 
@@ -47,7 +47,7 @@ The game blends physical exploration with technical problem-solving:
 
 -----
 
-## 📊 Admin Dashboard
+## Admin Dashboard
 
 The `/admin` panel provides event organizers with crucial control and oversight:
 
@@ -60,7 +60,7 @@ The dashboard is secured with a password (`VITE_ADMIN_PASSWORD`) for access.
 
 -----
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 .
@@ -76,13 +76,13 @@ The dashboard is secured with a password (`VITE_ADMIN_PASSWORD`) for access.
 
 -----
 
-## 🌐 Deployment
+## Deployment
 
 The frontend is hosted on **Cloudflare Pages**, and the backend is powered by **Supabase**. The platform has been live since **April 2025**.
 
 -----
 
-## 🏆 Impact
+## Impact
 
   * Successfully hosted a **college-wide tech event** with **60+ participants**.
   * The randomized puzzle paths and secure design resulted in **zero cheating incidents**.
@@ -92,7 +92,7 @@ The event was organized by the **Amity Competitive Programming Club (ACPC)**.
 
 -----
 
-## 🤝 Contributions
+## Contributions
 
 We welcome contributions to enhance the platform. If you're interested, we're currently looking for help with:
 
