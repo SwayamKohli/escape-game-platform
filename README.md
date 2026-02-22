@@ -78,7 +78,7 @@ The dashboard is secured with a password (`VITE_ADMIN_PASSWORD`) for access.
 
 ## Deployment
 
-The frontend is hosted on **Cloudflare Pages**, and the backend is powered by **Supabase**. The platform has been live since **April 2025**.
+The frontend is hosted on **Cloudflare Pages**, and the backend is powered by **Supabase**. The platform has been live since **August 2025**.
 
 -----
 
